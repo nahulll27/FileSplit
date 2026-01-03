@@ -1,0 +1,193 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Wed Nov 5 10:39:54 2025
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: sys as sysdba
+Enter password:
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> connect c##oracles3A;
+Enter password:
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> CONNECT C##oracle3A;
+Enter password:
+Connected.
+SQL> grant all privileges to c##oracle3A;
+
+Grant succeeded.
+
+SQL> /
+
+Grant succeeded.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+  2  from employees epe join departments dpt
+  3  using
+  4* (department_id)
+SQL> /
+select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+                                                                  *
+ERROR at line 1:
+ORA-00904: "DPT"."DEPATMENT_NAME": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+  2  from employees epe join departments dpt
+  3* using (department_id)
+SQL> /
+select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+                                                                  *
+ERROR at line 1:
+ORA-00904: "DPT"."DEPATMENT_NAME": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  SELECT EPE.EMPLOYEE_ID NIK, EPE.FIRST_NAME NAMA, EPE.SALARY GAJI, DPT.DEPARTMENT_NAME JURUSAN
+  2  FROM EMPLOYEES EPE JOIN DEPARTMENTS DPT
+  3* USING (DEPARTMENT_ID)
+SQL> /
+
+       NIK NAMA                       GAJI JURUSAN
+---------- -------------------- ---------- ------------------------------
+       200 Jennifer                   4400 Administration
+       201 Michael                   13000 Marketing
+       202 Pat                        6000 Marketing
+       124 Kevin                      5800 Shipping
+       141 Trenna                     3500 Shipping
+       142 Curtis                     3100 Shipping
+       143 Randall                    2600 Shipping
+       144 Peter                      2500 Shipping
+       103 Alexander                  9000 IT
+       104 Bruce                      6000 IT
+       107 Diana                      4200 IT
+
+       NIK NAMA                       GAJI JURUSAN
+---------- -------------------- ---------- ------------------------------
+       149 Eleni                     10500 Sales
+       174 Ellen                     11000 Sales
+       176 Jonathon                   8600 Sales
+       100 Steven                    24000 Executive
+       101 Neena                     17000 Executive
+       102 Lex                       17000 Executive
+       205 Shelley                   12000 Accounting
+       206 William                    8300 Accounting
+
+19 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  select ford.order_number "no pesanan", fodr.order_data "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city kota
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+select ford.order_number "no pesanan", fodr.order_data "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city kota
+                                       *
+ERROR at line 1:
+ORA-00904: "FODR"."ORDER_DATA": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select ford.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+select ford.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+       *
+ERROR at line 1:
+ORA-00904: "FORD"."ORDER_NUMBER": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan
+---------- --------- ------------- -------------------------
+kota
+------------------------------
+      5678 10-DEC-02        103.02 Cole
+Orlando
+
+
+SQL> set linesize 500;
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota
+---------- --------- ------------- ------------------------- ------------------------------
+      5678 10-DEC-02        103.02 Cole                      Orlando
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota", fstf.first_name "pegawai", fstf.salary "gaji pegawai", ffim.description "nama menu", ffim.price "harga"
+  2  from f_orders fodr join f_customers fctr join f_staffs fstf join f_order_lines fode
+  3  on (fodr.cust_id = fctr.id)
+  4  on (fstf.id = fodr.staff_id)
+  5  on (fodr.order_number = fode.order_number)
+  6* join f_food_items ffim on (fode.food_item_number = ffim.food_item_number)
+SQL> /
+on (fodr.cust_id = fctr.id)
+                   *
+ERROR at line 3:
+ORA-00904: "FCTR"."ID": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota", fstf.first_name "pegawai", fstf.salary "gaji pegawai", ffim.description "nama menu", ffim.price "harga"
+  2  from f_orders fodr join f_customers fctr
+  3  on (fodr.cust_id = fctr.id)
+  4  join f_staffs fstf on (fstf.id = fodr.staff_id)
+  5  join f_order_lines fode on (fodr.order_number = fode.order_number)
+  6* join f_food_items ffim on (fode.food_item_number = ffim.food_item_number)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota                           pegawai                   gaji pegawai nama menu                                                                        harga
+---------- --------- ------------- ------------------------- ------------------------------ ------------------------- ------------ ---------------------------------------------------------------------------------------------------- ----------
+      5678 10-DEC-02        103.02 Cole                      Orlando                        Sue                               6.75 Fries                                                                             1.09
+
+SQL> set linesize 100000;
+SP2-0267: linesize option 100000 out of range (1 through 32767)
+SQL> set linesize 10000;
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota                           pegawai                   gaji pegawai nama menu                                                                        harga
+---------- --------- ------------- ------------------------- ------------------------------ ------------------------- ------------ ---------------------------------------------------------------------------------------------------- ----------
+      5678 10-DEC-02        103.02 Cole                      Orlando                        Sue                               6.75 Fries                                                                             1.09
+
+SQL> ed
+Wrote file afiedt.buf
+
+
+

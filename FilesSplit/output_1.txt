@@ -1,0 +1,39 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Wed Nov 5 10:39:54 2025
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Enter user-name: sys as sysdba
+Enter password:
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> connect c##oracles3A;
+Enter password:
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+Warning: You are no longer connected to ORACLE.
+SQL> CONNECT C##oracle3A;
+Enter password:
+Connected.
+SQL> grant all privileges to c##oracle3A;
+
+Grant succeeded.
+
+SQL> /
+
+Grant succeeded.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+  2  from employees epe join departments dpt
+  3  using
+  4* (department_id)
+SQL> /

@@ -1,0 +1,39 @@
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan
+---------- --------- ------------- -------------------------
+kota
+------------------------------
+      5678 10-DEC-02        103.02 Cole
+Orlando
+
+
+SQL> set linesize 500;
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota
+---------- --------- ------------- ------------------------- ------------------------------
+      5678 10-DEC-02        103.02 Cole                      Orlando
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota", fstf.first_name "pegawai", fstf.salary "gaji pegawai", ffim.description "nama menu", ffim.price "harga"
+  2  from f_orders fodr join f_customers fctr join f_staffs fstf join f_order_lines fode
+  3  on (fodr.cust_id = fctr.id)
+  4  on (fstf.id = fodr.staff_id)
+  5  on (fodr.order_number = fode.order_number)

@@ -1,0 +1,39 @@
+select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+                                                                  *
+ERROR at line 1:
+ORA-00904: "DPT"."DEPATMENT_NAME": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+  2  from employees epe join departments dpt
+  3* using (department_id)
+SQL> /
+select epe.employee_id NIk, epe.first_name NAMA, epe.salary Gaji, dpt.depatment_name jurusan
+                                                                  *
+ERROR at line 1:
+ORA-00904: "DPT"."DEPATMENT_NAME": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  SELECT EPE.EMPLOYEE_ID NIK, EPE.FIRST_NAME NAMA, EPE.SALARY GAJI, DPT.DEPARTMENT_NAME JURUSAN
+  2  FROM EMPLOYEES EPE JOIN DEPARTMENTS DPT
+  3* USING (DEPARTMENT_ID)
+SQL> /
+
+       NIK NAMA                       GAJI JURUSAN
+---------- -------------------- ---------- ------------------------------
+       200 Jennifer                   4400 Administration
+       201 Michael                   13000 Marketing
+       202 Pat                        6000 Marketing
+       124 Kevin                      5800 Shipping
+       141 Trenna                     3500 Shipping
+       142 Curtis                     3100 Shipping
+       143 Randall                    2600 Shipping
+       144 Peter                      2500 Shipping
+       103 Alexander                  9000 IT
+       104 Bruce                      6000 IT

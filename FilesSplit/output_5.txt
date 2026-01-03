@@ -1,0 +1,37 @@
+  6* join f_food_items ffim on (fode.food_item_number = ffim.food_item_number)
+SQL> /
+on (fodr.cust_id = fctr.id)
+                   *
+ERROR at line 3:
+ORA-00904: "FCTR"."ID": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select fodr.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota", fstf.first_name "pegawai", fstf.salary "gaji pegawai", ffim.description "nama menu", ffim.price "harga"
+  2  from f_orders fodr join f_customers fctr
+  3  on (fodr.cust_id = fctr.id)
+  4  join f_staffs fstf on (fstf.id = fodr.staff_id)
+  5  join f_order_lines fode on (fodr.order_number = fode.order_number)
+  6* join f_food_items ffim on (fode.food_item_number = ffim.food_item_number)
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota                           pegawai                   gaji pegawai nama menu                                                                        harga
+---------- --------- ------------- ------------------------- ------------------------------ ------------------------- ------------ ---------------------------------------------------------------------------------------------------- ----------
+      5678 10-DEC-02        103.02 Cole                      Orlando                        Sue                               6.75 Fries                                                                             1.09
+
+SQL> set linesize 100000;
+SP2-0267: linesize option 100000 out of range (1 through 32767)
+SQL> set linesize 10000;
+SQL> /
+
+no pesanan tanggal p total pesanan nama pelanggan            kota                           pegawai                   gaji pegawai nama menu                                                                        harga
+---------- --------- ------------- ------------------------- ------------------------------ ------------------------- ------------ ---------------------------------------------------------------------------------------------------- ----------
+      5678 10-DEC-02        103.02 Cole                      Orlando                        Sue                               6.75 Fries                                                                             1.09
+
+SQL> ed
+Wrote file afiedt.buf
+
+
+

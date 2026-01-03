@@ -1,0 +1,39 @@
+       107 Diana                      4200 IT
+
+       NIK NAMA                       GAJI JURUSAN
+---------- -------------------- ---------- ------------------------------
+       149 Eleni                     10500 Sales
+       174 Ellen                     11000 Sales
+       176 Jonathon                   8600 Sales
+       100 Steven                    24000 Executive
+       101 Neena                     17000 Executive
+       102 Lex                       17000 Executive
+       205 Shelley                   12000 Accounting
+       206 William                    8300 Accounting
+
+19 rows selected.
+
+SQL> ED
+Wrote file afiedt.buf
+
+  1  select ford.order_number "no pesanan", fodr.order_data "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city kota
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+select ford.order_number "no pesanan", fodr.order_data "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city kota
+                                       *
+ERROR at line 1:
+ORA-00904: "FODR"."ORDER_DATA": invalid identifier
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  select ford.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+  2  from f_orders fodr join f_customers fctr
+  3* on (fodr.cust_id = fctr.id)
+SQL> /
+select ford.order_number "no pesanan", fodr.order_date "tanggal pesan", fodr.order_total "total pesanan", fctr.first_name "nama pelanggan", fctr.city "kota"
+       *
+ERROR at line 1:
+ORA-00904: "FORD"."ORDER_NUMBER": invalid identifier
